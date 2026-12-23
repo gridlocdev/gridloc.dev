@@ -3,6 +3,7 @@
 
 const MAX_HIGHLIGHTED = 3;
 const MIN_VISIBLE = 0.6; // How much of a card must be on screen to count, from 0 to 1
+const JUMP_ENDS_AFTER = 10; // Pixels of scrolling before a clicked project stops being the only one highlighted
 
 const nav = document.querySelector('.project-nav');
 const highlight = document.createElement('span');
@@ -13,6 +14,9 @@ const projects = [...nav.querySelectorAll('li a')].map((link) => ({
 	link,
 	card: document.getElementById(link.hash.slice(1)),
 }));
+
+// Where the page was right after jumping to a project, or null once you scroll away from there
+let jumpScrollY = null;
 
 // The share of the card's height that is on screen, from 0 to 1
 function visibleShare(card) {
@@ -27,9 +31,12 @@ function projectsInView() {
 	const measured = projects.map((project) => ({ ...project, share: visibleShare(project.card) }));
 	const isInView = (project) => project?.share >= MIN_VISIBLE;
 
-	// A card you just jumped to wins over the others in its row
-	const jumpedTo = measured.find(({ card }) => card.matches(':target'));
-	if (isInView(jumpedTo)) return [jumpedTo];
+	// A card you just jumped to wins over the others in its row, until you scroll
+	if (jumpScrollY !== null && Math.abs(window.scrollY - jumpScrollY) > JUMP_ENDS_AFTER) jumpScrollY = null;
+	if (jumpScrollY !== null) {
+		const jumpedTo = measured.find(({ card }) => card.matches(':target'));
+		if (isInView(jumpedTo)) return [jumpedTo];
+	}
 
 	const mostVisible = Math.max(...measured.map(({ share }) => share));
 	let start = measured.findIndex(({ share }) => share === mostVisible);
@@ -79,7 +86,18 @@ function scheduleUpdate() {
 	frame = requestAnimationFrame(update);
 }
 
+// Wait a frame, so that the browser has finished jumping
+function rememberJump() {
+	requestAnimationFrame(() => {
+		jumpScrollY = window.scrollY;
+		update();
+	});
+}
+
 window.addEventListener('scroll', scheduleUpdate, { passive: true });
 window.addEventListener('resize', scheduleUpdate);
-window.addEventListener('hashchange', scheduleUpdate);
-window.addEventListener('load', scheduleUpdate);
+window.addEventListener('hashchange', rememberJump);
+window.addEventListener('load', rememberJump);
+nav.addEventListener('click', (event) => {
+	if (event.target.closest('a')) rememberJump(); // Clicking the same project again doesn't change the hash
+});
