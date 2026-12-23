@@ -121,21 +121,20 @@ body {
 /* ---------- Intro ---------- */
 
 .intro {
-	padding: 3rem 0 2.5rem;
+	padding: 2rem 0 2.5rem;
 }
 
 .intro h1 {
-	max-width: 14em;
-	font-size: clamp(2.25rem, 7vw, 3.5rem);
+	font-size: 1.75rem;
 	font-weight: 700;
-	line-height: 1.05;
-	letter-spacing: -0.04em;
+	line-height: 1.2;
+	letter-spacing: -0.03em;
 	color: white;
 }
 
 .intro-text {
-	max-width: 32rem;
-	margin-top: 1.25rem;
+	max-width: 36rem;
+	margin-top: 0.75rem;
 	color: var(--text-dim);
 }
 
@@ -171,7 +170,8 @@ body {
 		transform: translateX(-50%);
 	}
 
-	.project-nav ul {
+	.project-nav ul,
+	.project-nav-highlight {
 		display: none;
 	}
 
@@ -225,6 +225,8 @@ body {
 	}
 
 	.project-nav {
+		position: relative;
+		isolation: isolate;
 		flex: 1;
 		min-height: 0;
 		overflow-y: auto;
@@ -234,6 +236,22 @@ body {
 		border-width: 1px 0;
 		scrollbar-width: thin;
 		scrollbar-color: var(--border-strong) transparent;
+	}
+
+	/* Slides behind the names of the projects in view. sidebar.js sets its place and height. */
+	.project-nav-highlight {
+		position: absolute;
+		top: 0;
+		right: 1rem;
+		left: 1rem;
+		z-index: -1;
+		border-radius: 0.5rem;
+		background: rgb(244 220 224 / 0.12);
+		opacity: 0;
+	}
+
+	.project-nav-highlight.is-placed {
+		opacity: 1;
 	}
 
 	.sidebar-github {
@@ -260,6 +278,19 @@ body {
 	}
 }
 
+@media (prefers-reduced-motion: no-preference) {
+	.project-nav {
+		scroll-behavior: smooth;
+	}
+
+	.project-nav-highlight.is-placed {
+		transition:
+			transform 250ms ease-out,
+			height 250ms ease-out,
+			opacity 250ms;
+	}
+}
+
 /* ---------- Project sections ---------- */
 
 .projects {
@@ -269,9 +300,9 @@ body {
 
 .projects h2 {
 	margin-bottom: 1.25rem;
-	font-size: 1.75rem;
+	font-size: 1.35rem;
 	font-weight: 700;
-	letter-spacing: -0.03em;
+	letter-spacing: -0.02em;
 	color: white;
 }
 

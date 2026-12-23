@@ -5,8 +5,7 @@ other stuff. <https://gridloc.dev/>
 
 ## How it works
 
-It's plain HTML and CSS in `site/`. There is no JavaScript, no dependencies and no build step, and the page
-works in any browser.
+It's plain HTML and CSS in `site/`, with one small script (`sidebar.js`) that highlights the projects in view in the sidebar. There are no dependencies and no build step, and the page works without the script.
 
 To preview it locally, run any static file server, for example:
 
