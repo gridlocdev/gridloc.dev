@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Cellestra app icon source. 1024 canvas on Apple's icon grid: an 824-unit tile at (100,100)
+     with a transparent margin. scripts/make-icons.sh crops to the tile for Windows/Linux, so keep
+     the tile there. Glyph: a sheet of cells with a sparkle on its top-right corner ("cell" + "stella"),
+     drawn on a 100-unit grid and scaled onto the tile. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- Both gradients run top to bottom of the tile in user space: "tile" in canvas units, "cut" in
+         the glyph's 100-unit grid, so the sparkle's cut-out ring matches the tile behind it exactly. -->
+    <linearGradient id="tile" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="924">
+      <stop offset="0" stop-color="#3CC774" />
+      <stop offset="1" stop-color="#1F9A52" />
+    </linearGradient>
+    <linearGradient id="cut" href="#tile" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100" />
+  </defs>
+
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#tile)" />
+
+  <!-- 100-unit grid: 1 unit = 8.24 on the canvas. -->
+  <g transform="translate(100 100) scale(8.24)">
+    <!-- Header row, solid: rounded top to follow the sheet, square bottom to meet the grid lines. -->
+    <g fill="#FFFFFF">
+      <rect x="22" y="26" width="54" height="16" rx="5" />
+      <rect x="22" y="34" width="54" height="8" />
+    </g>
+    <g fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round">
+      <rect x="22" y="26" width="54" height="54" rx="7" />
+      <path d="M22 61H76M40 42V80M58 42V80" />
+    </g>
+    <!-- Four-point sparkle, 36% of the tile wide, over the sheet's corner; the tile-coloured
+         ring separates it from the sheet. -->
+    <path d="M77 5 C78.44 16.88 83.12 21.56 95 23 C83.12 24.44 78.44 29.12 77 41 C75.56 29.12 70.88 24.44 59 23 C70.88 21.56 75.56 16.88 77 5Z"
+          fill="#FFFFFF" stroke="url(#cut)" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke" />
+  </g>
+</svg>

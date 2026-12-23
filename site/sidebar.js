@@ -1,8 +1,8 @@
 // Moves a highlight in the sidebar to the projects you're looking at.
 // The page works the same without this script, just with no highlight.
 
-const MAX_HIGHLIGHTED = 3;
 const MIN_VISIBLE = 0.6; // How much of a card must be on screen to count, from 0 to 1
+const FOCUS = 0.25; // How far down the screen you're assumed to be looking, from 0 to 1
 const JUMP_ENDS_AFTER = 10; // Pixels of scrolling before a clicked project stops being the only one highlighted
 
 const nav = document.querySelector('.project-nav');
@@ -25,35 +25,33 @@ function visibleShare(card) {
 	return Math.max(visible, 0) / height;
 }
 
-// The projects most in view, in page order. They're always next to each other in
-// the same list, so that one highlight can cover them.
+// How far down the screen to look for the current row, in pixels. The last rows can't scroll up
+// to the usual spot, so near the end of the page it moves down to the bottom of the screen.
+function focusLine() {
+	const leftToScroll = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+	return Math.max(window.innerHeight * FOCUS, window.innerHeight - 2 * leftToScroll);
+}
+
+// The row of projects you're looking at: of the rows in view, the one nearest the focus line
 function projectsInView() {
-	const measured = projects.map((project) => ({ ...project, share: visibleShare(project.card) }));
-	const isInView = (project) => project?.share >= MIN_VISIBLE;
+	const inView = projects.filter(({ card }) => visibleShare(card) >= MIN_VISIBLE);
+	if (inView.length === 0) return [];
 
 	// A card you just jumped to wins over the others in its row, until you scroll
 	if (jumpScrollY !== null && Math.abs(window.scrollY - jumpScrollY) > JUMP_ENDS_AFTER) jumpScrollY = null;
 	if (jumpScrollY !== null) {
-		const jumpedTo = measured.find(({ card }) => card.matches(':target'));
-		if (isInView(jumpedTo)) return [jumpedTo];
+		const jumpedTo = inView.find(({ card }) => card.matches(':target'));
+		if (jumpedTo) return [jumpedTo];
 	}
 
-	const mostVisible = Math.max(...measured.map(({ share }) => share));
-	let start = measured.findIndex(({ share }) => share === mostVisible);
-	if (!isInView(measured[start])) return [];
-	let end = start;
-
-	// Grow from the most visible card towards whichever neighbour is more visible
-	const list = measured[start].link.closest('ul');
-	const canAdd = (project) => isInView(project) && project.link.closest('ul') === list;
-	while (end - start + 1 < MAX_HIGHLIGHTED) {
-		const before = measured[start - 1];
-		const after = measured[end + 1];
-		if (canAdd(after) && !(canAdd(before) && before.share > after.share)) end++;
-		else if (canAdd(before)) start--;
-		else break;
-	}
-	return measured.slice(start, end + 1);
+	const line = focusLine();
+	const top = ({ card }) => Math.round(card.getBoundingClientRect().top);
+	const distance = ({ card }) => {
+		const box = card.getBoundingClientRect();
+		return Math.abs((box.top + box.bottom) / 2 - line);
+	};
+	const nearest = inView.reduce((best, project) => (distance(project) < distance(best) ? project : best));
+	return inView.filter((project) => top(project) === top(nearest));
 }
 
 // Scroll the list, but never the page, when the highlight is outside it
