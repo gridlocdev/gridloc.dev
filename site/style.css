@@ -35,8 +35,8 @@ html {
 
 h1,
 h2,
-p,
-fieldset {
+h3,
+p {
 	margin: 0;
 }
 
@@ -48,16 +48,6 @@ img {
 a {
 	color: inherit;
 	text-decoration: none;
-}
-
-/* Hidden on screen, still read out by screen readers */
-.visually-hidden {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	overflow: hidden;
-	clip-path: inset(50%);
-	white-space: nowrap;
 }
 
 /* ---------- Page ---------- */
@@ -84,21 +74,29 @@ body {
 	}
 }
 
-/* ---------- Top bar ---------- */
+/* ---------- Header (a sidebar on wide screens) ---------- */
 
-.navbar {
+.sidebar {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding: 1.25rem 0;
+	max-width: 64rem;
+	margin: 0 auto;
+	padding: 1.25rem 1rem;
 }
 
-.navbar-logo {
+@media (min-width: 640px) {
+	.sidebar {
+		padding: 1.25rem 2rem;
+	}
+}
+
+.sidebar-logo {
 	height: 1.5rem;
 	width: auto;
 }
 
-.navbar-github {
+.sidebar-github {
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
@@ -110,11 +108,11 @@ body {
 	transition: background-color 150ms;
 }
 
-.navbar-github:hover {
+.sidebar-github:hover {
 	background: rgb(244 220 224 / 0.08);
 }
 
-.navbar-github svg {
+.sidebar-github svg {
 	width: 1rem;
 	height: 1rem;
 	fill: currentColor;
@@ -141,80 +139,149 @@ body {
 	color: var(--text-dim);
 }
 
-/* ---------- Filter chips ---------- */
+/* ---------- Project list ---------- */
 
-.filter-bar {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 1rem;
-	margin-bottom: 1.5rem;
-}
-
-.filters {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.5rem;
-	padding: 0;
-	border: 0;
-}
-
-/* The radio circles are hidden; the labels are styled as chips instead */
-.filters input {
-	position: absolute;
-	opacity: 0;
-}
-
-.filters label {
-	padding: 0.4rem 0.9rem;
-	border: 1px solid var(--border-strong);
-	border-radius: 9999px;
-	font-size: 0.8rem;
-	font-weight: 600;
-	cursor: pointer;
+.project-nav a {
 	transition: background-color 150ms;
 }
 
-.filters label:hover {
+.project-nav a:hover {
 	background: rgb(244 220 224 / 0.08);
 }
 
-.filter-count {
+.project-nav-section {
+	font-weight: 600;
+}
+
+/* Small screens: a floating pill with just Games and Apps */
+@media (max-width: 899px) {
+	.project-nav {
+		position: fixed;
+		bottom: 1.25rem;
+		left: 50%;
+		z-index: 1;
+		display: flex;
+		gap: 0.25rem;
+		padding: 0.3rem;
+		border: 1px solid var(--border-strong);
+		border-radius: 9999px;
+		background: rgb(14 20 47 / 0.85);
+		backdrop-filter: blur(12px);
+		box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 0.6);
+		transform: translateX(-50%);
+	}
+
+	.project-nav ul {
+		display: none;
+	}
+
+	.project-nav-section {
+		padding: 0.65rem 1.4rem;
+		border-radius: 9999px;
+		font-size: 0.9rem;
+	}
+
+	/* Fill in the section you're in. Browsers without scroll-target-group just skip this. */
+	.project-nav {
+		scroll-target-group: auto;
+	}
+
+	.project-nav-section:target-current {
+		background: var(--primary);
+		color: var(--background);
+	}
+
+	/* Room to scroll the last card clear of the pill */
+	.page {
+		padding-bottom: 6rem;
+	}
+}
+
+/*
+	Wide screens: the header becomes a column that stays put while the page scrolls.
+	The logo and the GitHub link keep their places and the list between them scrolls.
+*/
+@media (min-width: 900px) {
+	.layout {
+		display: grid;
+		grid-template-columns: 13rem minmax(0, 64rem);
+		justify-content: center;
+	}
+
+	.sidebar {
+		position: sticky;
+		top: 0;
+		flex-direction: column;
+		align-items: stretch;
+		width: 100%;
+		height: 100dvh;
+		margin: 0;
+		padding: 0;
+		border-right: 1px solid var(--border);
+	}
+
+	.sidebar-home {
+		padding: 1.5rem 1.75rem 1.25rem;
+	}
+
+	.project-nav {
+		flex: 1;
+		min-height: 0;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		padding: 1rem;
+		border: solid var(--border);
+		border-width: 1px 0;
+		scrollbar-width: thin;
+		scrollbar-color: var(--border-strong) transparent;
+	}
+
+	.sidebar-github {
+		justify-content: center;
+		margin: 1rem;
+	}
+
+	.project-nav a {
+		display: block;
+		padding: 0.15rem 0.75rem;
+		border-radius: 0.5rem;
+		font-size: 0.75rem;
+	}
+
+	.project-nav .project-nav-section {
+		font-size: 0.85rem;
+	}
+
+	.project-nav ul {
+		margin: 0.25rem 0 1rem;
+		padding: 0;
+		list-style: none;
+		color: var(--text-dim);
+	}
+}
+
+/* ---------- Project sections ---------- */
+
+.projects {
+	margin-bottom: 4rem;
+	scroll-margin-top: 1.5rem;
+}
+
+.projects h2 {
+	margin-bottom: 1.25rem;
+	font-size: 1.75rem;
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	color: white;
+}
+
+.count {
 	margin-left: 0.25rem;
 	font-family: var(--mono);
-	font-size: 0.7rem;
-	opacity: 0.6;
-}
-
-.filters input:checked + label {
-	border-color: var(--primary);
-	background: var(--primary);
-	color: var(--background);
-}
-
-.filters input:focus-visible + label {
-	outline: 2px solid var(--primary);
-	outline-offset: 2px;
-}
-
-.showing {
-	font-size: 0.8rem;
+	font-size: 0.9rem;
+	font-weight: 400;
+	letter-spacing: 0;
 	color: var(--text-dim);
-}
-
-/* ---------- Filtering (no JavaScript, just the checked radio) ---------- */
-
-.projects:has(#filter-games:checked) .card:not(.type-game),
-.projects:has(#filter-apps:checked) .card:not(.type-app),
-.projects:has(#filter-games:checked) .showing-all,
-.projects:has(#filter-apps:checked) .showing-all {
-	display: none;
-}
-
-.projects:has(#filter-games:checked) .showing-games,
-.projects:has(#filter-apps:checked) .showing-apps {
-	display: inline;
 }
 
 /* ---------- Project cards ---------- */
@@ -232,6 +299,12 @@ body {
 	border: 1px solid var(--border);
 	border-radius: 0.75rem;
 	background: var(--card-background);
+	scroll-margin-top: 1.5rem;
+}
+
+/* The card you just jumped to from the project list */
+.card:target {
+	border-color: var(--primary);
 }
 
 .card img {
@@ -249,27 +322,11 @@ body {
 	padding: 1.25rem;
 }
 
-.card-heading {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.75rem;
-}
-
-.card-heading h2 {
+.card h3 {
 	font-size: 1.15rem;
 	font-weight: 700;
 	letter-spacing: -0.02em;
 	color: white;
-}
-
-.card-type {
-	padding: 0.15rem 0.5rem;
-	border-radius: 9999px;
-	background: rgb(244 220 224 / 0.08);
-	font-family: var(--mono);
-	font-size: 0.65rem;
-	color: var(--text-dim);
 }
 
 .card-description {

@@ -15,21 +15,63 @@
 		<!--
 			How this page works:
 			- There is no JavaScript. Everything is plain HTML and CSS.
-			- The filter chips (All / Games / Apps) are radio buttons.
-			  style.css hides the cards that don't match the checked one.
+			- Projects are in two sections, Games and Apps, newest first.
+			- On wide screens the header is a sidebar: the logo, the list of projects and
+			  the GitHub link. On small screens it's a row at the top, and the list
+			  shrinks to a floating Games / Apps pill.
+			- The server redirects /games to /#games and /apps to /#apps.
 
 			To add a project:
-			1. Copy one of the <article class="card"> blocks and change its text and links.
-			2. Give it the right class: type-game or type-app.
-			3. Update the counts in the filter chips and the "Showing" lines.
+			1. Copy one of the <article class="card"> blocks to the top of its section
+			   and change its id, text and links.
+			2. Add a link to it in the same place in the "project-nav" list.
+			3. Update the count in that section's heading.
 		-->
-		<div class="page">
-			<header class="navbar">
-				<a href="./">
-					<img class="navbar-logo" src="brand/brand-logo.svg" alt="gridlocdev" />
+		<div class="layout">
+			<header class="sidebar">
+				<a class="sidebar-home" href="./">
+					<img class="sidebar-logo" src="brand/brand-logo.svg" alt="gridlocdev" />
 				</a>
+
+				<nav class="project-nav" aria-label="Projects">
+					<a class="project-nav-section" href="#games">Games</a>
+					<ul>
+						<li><a href="#scrapline">Scrapline</a></li>
+						<li><a href="#babonk">Babonk</a></li>
+						<li><a href="#comet">Comet</a></li>
+						<li><a href="#capybara-afternoon">Capybara Afternoon</a></li>
+						<li><a href="#little-lantern">Little Lantern</a></li>
+						<li><a href="#gills-and-gams">Gills &amp; Gams</a></li>
+						<li><a href="#dragon-idle">Dragon Idle</a></li>
+						<li><a href="#slap-master">Slap Master</a></li>
+						<li><a href="#3d-snake">3D Snake</a></li>
+						<li><a href="#wor6le">wor6le</a></li>
+						<li><a href="#cube-slide">Cube Slide</a></li>
+					</ul>
+					<a class="project-nav-section" href="#apps">Apps</a>
+					<ul>
+						<li><a href="#chordinal">Chordinal</a></li>
+						<li><a href="#playlark">Playlark</a></li>
+						<li><a href="#voxlet">Voxlet</a></li>
+						<li><a href="#alarmony">Alarmony</a></li>
+						<li><a href="#iouinator">IOUinator</a></li>
+						<li><a href="#abacite">Abacite</a></li>
+						<li><a href="#volumix">Volumix</a></li>
+						<li><a href="#taskite">Taskite</a></li>
+						<li><a href="#plaintain">Plaintain</a></li>
+						<li><a href="#daybird">Daybird</a></li>
+						<li><a href="#puffinote">Puffinote</a></li>
+						<li><a href="#cellestra">Cellestra</a></li>
+						<li><a href="#3d-concepts-explorer">3D Concepts Explorer</a></li>
+						<li><a href="#macos-file-manager">File Manager</a></li>
+						<li><a href="#warmshift">WarmShift</a></li>
+						<li><a href="#exif-viewer">EXIF Viewer</a></li>
+						<li><a href="#drum-machine">Drum Machine</a></li>
+					</ul>
+				</nav>
+
 				<a
-					class="navbar-github"
+					class="sidebar-github"
 					href="https://github.com/gridlocdev"
 					target="_blank"
 					rel="noopener noreferrer"
@@ -46,582 +88,481 @@
 				</a>
 			</header>
 
-			<main>
-				<section class="intro">
-					<h1>Small games and apps, built for fun.</h1>
-					<p class="intro-text">
-						Pick something below to try it out, or open the source to see how it works.
-					</p>
-				</section>
-
-				<section class="projects">
-					<div class="filter-bar">
-						<fieldset class="filters">
-							<legend class="visually-hidden">Show</legend>
-
-							<input type="radio" name="filter" id="filter-all" checked />
-							<label for="filter-all">All <span class="filter-count">28</span></label>
-
-							<input type="radio" name="filter" id="filter-games" />
-							<label for="filter-games">Games <span class="filter-count">11</span></label>
-
-							<input type="radio" name="filter" id="filter-apps" />
-							<label for="filter-apps">Apps <span class="filter-count">17</span></label>
-						</fieldset>
-
-						<!--
-							Only the line that matches the checked filter is shown.
-							The "hidden" attribute keeps reader mode from showing all of them.
-						-->
-						<p class="showing" aria-live="polite">
-							<span class="showing-all">Showing 28 of 28</span>
-							<span class="showing-games" hidden>Showing 11 of 28</span>
-							<span class="showing-apps" hidden>Showing 17 of 28</span>
+			<div class="page">
+				<main>
+					<section class="intro">
+						<h1>Small games and apps, built for fun.</h1>
+						<p class="intro-text">
+							Pick something below to try it out, or open the source to see how it works.
 						</p>
-					</div>
+					</section>
 
-					<div class="project-grid">
+					<section class="projects" id="games">
+						<h2>Games <span class="count">11</span></h2>
+						<div class="project-grid">
 
-						<article class="card type-app" id="chordinal">
-							<img src="screenshots/chordinal.jpg" alt="Screenshot of Chordinal" />
-							<div class="card-body">
-								<div class="card-heading">
-									<h2>Chordinal</h2>
-									<span class="card-type">App</span>
+							<article class="card" id="scrapline">
+								<img src="screenshots/scrapline.jpg" alt="Screenshot of Scrapline" />
+								<div class="card-body">
+									<h3>Scrapline</h3>
+									<p class="card-description">
+										A 3D lane shooter where your squad of scrap robots drives down a highway against a zombie
+										horde. Steer through gates to grow the squad, smash crates, and beat a boss at the end of
+										each of ten levels.
+									</p>
+									<p class="card-actions">
+										<a class="button-primary" href="https://gridloc.dev/games/scrapline/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
+										<a class="button-secondary" href="https://github.com/gridlocdev/scrapline" target="_blank" rel="noopener noreferrer">Source</a>
+										<span class="card-tech">LittleJS</span>
+									</p>
 								</div>
-								<p class="card-description">
-									A general-purpose DAW for writing songs by hand: a step grid, a piano roll, linked patterns and a
-									mixer, with free instruments and a Humanize effect on every track. Runs in the browser, with
-									desktop builds for macOS, Windows and Linux.
-								</p>
-								<p class="card-actions">
-									<a class="button-primary" href="https://gridloc.dev/apps/chordinal/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
-									<a class="button-secondary" href="https://github.com/gridlocdev/chordinal" target="_blank" rel="noopener noreferrer">Source</a>
-									<span class="card-tech">Preact</span>
-								</p>
-							</div>
-						</article>
+							</article>
 
-						<article class="card type-app" id="playlark">
-							<img src="screenshots/playlark.jpg" alt="Screenshot of Playlark" />
-							<div class="card-body">
-								<div class="card-heading">
-									<h2>Playlark</h2>
-									<span class="card-type">App</span>
+							<article class="card" id="babonk">
+								<img src="screenshots/babonk.jpg" alt="Screenshot of Babonk" />
+								<div class="card-body">
+									<h3>Babonk</h3>
+									<p class="card-description">
+										A pixel platformer down three wells in three colours. Bonk in midair to home in on a foe,
+										bounce off foes, walls and crates to stay up, and chain kills for stars and points.
+									</p>
+									<p class="card-actions">
+										<a class="button-primary" href="https://gridloc.dev/games/babonk/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
+										<a class="button-secondary" href="https://github.com/gridlocdev/babonk" target="_blank" rel="noopener noreferrer">Source</a>
+										<span class="card-tech">Canvas 2D</span>
+									</p>
 								</div>
-								<p class="card-description">
-									Plays a folder of your own music files (MP3, FLAC, M4A, Ogg and WAV) from their own tags,
-									without importing anything. Songs join without a gap, the queue is always in view,
-									playlists are plain .m3u8 files, and every command has a shortcut. Runs in the browser, as
-									a desktop app and from a small server on a NAS.
-								</p>
-								<p class="card-actions">
-									<a class="button-primary" href="https://gridloc.dev/apps/playlark/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
-									<a class="button-secondary" href="https://github.com/gridlocdev/playlark" target="_blank" rel="noopener noreferrer">Source</a>
-									<span class="card-tech">Preact</span>
-								</p>
-							</div>
-						</article>
+							</article>
 
-						<article class="card type-app" id="voxlet">
-							<img src="screenshots/voxlet.jpg" alt="Screenshot of Voxlet" />
-							<div class="card-body">
-								<div class="card-heading">
-									<h2>Voxlet</h2>
-									<span class="card-type">App</span>
+							<article class="card" id="comet">
+								<img src="screenshots/comet.jpg" alt="Screenshot of Comet" />
+								<div class="card-body">
+									<h3>Comet</h3>
+									<p class="card-description">
+										A one-button swing game. Hold to latch onto an anchor and swing round it, let go to fly
+										off, and chain good swings for a bigger multiplier while the deadly edge closes in.
+									</p>
+									<p class="card-actions">
+										<a class="button-primary" href="https://gridloc.dev/games/comet/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
+										<a class="button-secondary" href="https://github.com/gridlocdev/comet" target="_blank" rel="noopener noreferrer">Source</a>
+										<span class="card-tech">Canvas 2D</span>
+									</p>
 								</div>
-								<p class="card-description">
-									Records voice memos and keeps each one as an ordinary audio file in a folder you choose.
-									Play, trim, sort into folders and search them from the keyboard, and transcribe them with
-									whisper.cpp in the desktop app. Runs in the browser, as a desktop app on Linux, macOS and
-									Windows, and from a NAS.
-								</p>
-								<p class="card-actions">
-									<a class="button-primary" href="https://gridloc.dev/apps/voxlet/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
-									<a class="button-secondary" href="https://github.com/gridlocdev/voxlet" target="_blank" rel="noopener noreferrer">Source</a>
-									<span class="card-tech">Preact</span>
-								</p>
-							</div>
-						</article>
+							</article>
 
-						<article class="card type-app" id="alarmony">
-							<img src="screenshots/alarmony.jpg" alt="Screenshot of Alarmony" />
-							<div class="card-body">
-								<div class="card-heading">
-									<h2>Alarmony</h2>
-									<span class="card-type">App</span>
+							<article class="card" id="capybara-afternoon">
+								<img src="screenshots/capybara-afternoon.jpg" alt="Screenshot of Capybara Afternoon" />
+								<div class="card-body">
+									<h3>Capybara Afternoon</h3>
+									<p class="card-description">
+										A short cozy game where you are a capybara with one afternoon and a short to-do list. Eat
+										grass, go for a swim, wear a yuzu and nap next to a friend before sunset.
+									</p>
+									<p class="card-actions">
+										<a class="button-primary" href="https://gridloc.dev/games/capybara-afternoon/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
+										<a class="button-secondary" href="https://github.com/gridlocdev/capybara-afternoon-game" target="_blank" rel="noopener noreferrer">Source</a>
+										<span class="card-tech">LittleJS</span>
+									</p>
 								</div>
-								<p class="card-description">
-									Timers, a stopwatch, alarms and a world clock in one plain clock.json file. Runs in the
-									browser, as a desktop app on Linux, macOS and Windows that keeps ringing from the menu
-									bar, and on the command line.
-								</p>
-								<p class="card-actions">
-									<a class="button-primary" href="https://gridloc.dev/apps/alarmony/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
-									<a class="button-secondary" href="https://github.com/gridlocdev/alarmony" target="_blank" rel="noopener noreferrer">Source</a>
-									<span class="card-tech">Preact</span>
-								</p>
-							</div>
-						</article>
+							</article>
 
-						<article class="card type-app" id="iouinator">
-							<img src="screenshots/iouinator.jpg" alt="Screenshot of IOUinator" />
-							<div class="card-body">
-								<div class="card-heading">
-									<h2>IOUinator</h2>
-									<span class="card-type">App</span>
+							<article class="card" id="little-lantern">
+								<img src="screenshots/little-lantern.jpg" alt="Screenshot of Little Lantern" />
+								<div class="card-body">
+									<h3>Little Lantern</h3>
+									<p class="card-description">
+										A cozy night game where you are a small moth with a lantern on an island that floats
+										through the sky. Fish for things that swim between the stars, race a snail, and cross a
+										bridge of light to meet a heron who has been waiting a long time for one fish.
+									</p>
+									<p class="card-actions">
+										<a class="button-primary" href="https://gridloc.dev/games/little-lantern/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
+										<a class="button-secondary" href="https://github.com/gridlocdev/little-lantern-game" target="_blank" rel="noopener noreferrer">Source</a>
+										<span class="card-tech">LittleJS</span>
+									</p>
 								</div>
-								<p class="card-description">
-									Keeps track of who owes whom in a group: list the people, record each debt with an amount
-									and what it was for, and a diagram shows the totals between everyone. A flattened view
-									cancels debts that go round in a loop. Runs in the browser and as a desktop app on Linux,
-									macOS and Windows.
-								</p>
-								<p class="card-actions">
-									<a class="button-primary" href="https://gridloc.dev/apps/iouinator/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
-									<a class="button-secondary" href="https://github.com/gridlocdev/iouinator" target="_blank" rel="noopener noreferrer">Source</a>
-									<span class="card-tech">Preact</span>
-								</p>
-							</div>
-						</article>
+							</article>
 
-						<article class="card type-app" id="abacite">
-							<img src="screenshots/abacite.jpg" alt="Screenshot of Abacite" />
-							<div class="card-body">
-								<div class="card-heading">
-									<h2>Abacite</h2>
-									<span class="card-type">App</span>
+							<article class="card" id="gills-and-gams">
+								<img src="screenshots/gills-and-gams.jpg" alt="Screenshot of Gills &amp; Gams" />
+								<div class="card-body">
+									<h3>Gills &amp; Gams</h3>
+									<p class="card-description">
+										A 3D 1v1 soccer game where two fish on hairy human legs try to kick a ball into a net.
+										Both fish mutate after every goal, so no two matches play the same way.
+									</p>
+									<p class="card-actions">
+										<a class="button-primary" href="https://github.com/gridlocdev/gills-and-gams-game/releases/latest" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4 3.3 3.3zM4 19h16v2H4z" /></svg>Downloads</a>
+										<a class="button-secondary" href="https://github.com/gridlocdev/gills-and-gams-game" target="_blank" rel="noopener noreferrer">Source</a>
+										<span class="card-tech">raylib</span>
+									</p>
 								</div>
-								<p class="card-description">
-									A calculator that gets decimals right: type the whole calculation, see the result as you
-									type, and keep every calculation in a session saved as a plain text file. Runs in the
-									browser, as a desktop app on Linux, macOS and Windows, and on the command line.
-								</p>
-								<p class="card-actions">
-									<a class="button-primary" href="https://gridloc.dev/apps/abacite/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
-									<a class="button-secondary" href="https://github.com/gridlocdev/abacite" target="_blank" rel="noopener noreferrer">Source</a>
-									<span class="card-tech">Preact</span>
-								</p>
-							</div>
-						</article>
+							</article>
 
-						<article class="card type-app" id="volumix">
-							<img src="screenshots/volumix.jpg" alt="Screenshot of Volumix" />
-							<div class="card-body">
-								<div class="card-heading">
-									<h2>Volumix</h2>
-									<span class="card-type">App</span>
+							<article class="card" id="dragon-idle">
+								<img src="screenshots/dragon-idle.jpg" alt="Screenshot of Dragon Idle" />
+								<div class="card-body">
+									<h3>Dragon Idle</h3>
+									<p class="card-description">
+										A 3D fantasy idle clicker where you tame dragons, hire a party of heroes and fight
+										through an endless series of stages.
+									</p>
+									<p class="card-actions">
+										<a class="button-primary" href="https://github.com/gridlocdev/dragon-idle-game/releases/latest" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4 3.3 3.3zM4 19h16v2H4z" /></svg>Downloads</a>
+										<a class="button-secondary" href="https://github.com/gridlocdev/dragon-idle-game" target="_blank" rel="noopener noreferrer">Source</a>
+										<span class="card-tech">raylib</span>
+									</p>
 								</div>
-								<p class="card-description">
-									A macOS menu bar volume mixer that gives every app its own slider and mute button, so you
-									can turn a video call down without touching your music.
-								</p>
-								<p class="card-actions">
-									<a class="button-primary" href="https://github.com/gridlocdev/volumix/releases/latest" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4 3.3 3.3zM4 19h16v2H4z" /></svg>Downloads</a>
-									<a class="button-secondary" href="https://github.com/gridlocdev/volumix" target="_blank" rel="noopener noreferrer">Source</a>
-									<span class="card-tech">SwiftUI</span>
-								</p>
-							</div>
-						</article>
+							</article>
 
-						<article class="card type-app" id="taskite">
-							<img src="screenshots/taskite.jpg" alt="Screenshot of Taskite" />
-							<div class="card-body">
-								<div class="card-heading">
-									<h2>Taskite</h2>
-									<span class="card-type">App</span>
+							<article class="card" id="slap-master">
+								<img src="screenshots/slap-master.png" alt="Screenshot of Slap Master" />
+								<div class="card-body">
+									<h3>Slap Master</h3>
+									<p class="card-description">
+										A local multiplayer fighting game where you play as floating heads with big
+										ol' hands. Inspired by Wii Sports Boxing and Circle of Sumo.
+									</p>
+									<p class="card-actions">
+										<a class="button-primary" href="https://gridloc.dev/games/slap-master" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
+										<a class="button-secondary" href="https://github.com/gridlocdev/slap-master-game" target="_blank" rel="noopener noreferrer">Source</a>
+										<span class="card-tech">Babylon.js</span>
+									</p>
 								</div>
-								<p class="card-description">
-									A to-do list for one person, where one typed line sets a task's date, priority, project
-									and labels. Runs in the browser, on a NAS or as a desktop app.
-								</p>
-								<p class="card-actions">
-									<a class="button-primary" href="https://gridloc.dev/apps/taskite/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
-									<a class="button-secondary" href="https://github.com/gridlocdev/taskite" target="_blank" rel="noopener noreferrer">Source</a>
-									<span class="card-tech">Preact</span>
-								</p>
-							</div>
-						</article>
+							</article>
 
-						<article class="card type-app" id="plaintain">
-							<img src="screenshots/plaintain.jpg" alt="Screenshot of Plaintain" />
-							<div class="card-body">
-								<div class="card-heading">
-									<h2>Plaintain</h2>
-									<span class="card-type">App</span>
+							<article class="card" id="3d-snake">
+								<img src="screenshots/3d-snake.png" alt="Screenshot of 3D Snake" />
+								<div class="card-body">
+									<h3>3D Snake</h3>
+									<p class="card-description">
+										The classic game of Snake reimagined in 3D. Try not to get motion sick!
+									</p>
+									<p class="card-actions">
+										<a class="button-primary" href="https://gridloc.dev/games/3d-snake" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
+										<a class="button-secondary" href="https://github.com/gridlocdev/3d-snake-game" target="_blank" rel="noopener noreferrer">Source</a>
+										<span class="card-tech">Babylon.js</span>
+									</p>
 								</div>
-								<p class="card-description">
-									A plain text editor for logs, config files and other files that are just text. It saves
-									each file back with the same encoding and line endings it had, opens 50 MB logs without
-									stalling, and runs on Linux, macOS and Windows.
-								</p>
-								<p class="card-actions">
-									<a class="button-primary" href="https://github.com/gridlocdev/plaintain/releases/latest" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4 3.3 3.3zM4 19h16v2H4z" /></svg>Downloads</a>
-									<a class="button-secondary" href="https://github.com/gridlocdev/plaintain" target="_blank" rel="noopener noreferrer">Source</a>
-									<span class="card-tech">Avalonia</span>
-								</p>
-							</div>
-						</article>
+							</article>
 
-						<article class="card type-app" id="daybird">
-							<img src="screenshots/daybird.jpg" alt="Screenshot of Daybird" />
-							<div class="card-body">
-								<div class="card-heading">
-									<h2>Daybird</h2>
-									<span class="card-type">App</span>
+							<article class="card" id="wor6le">
+								<img src="screenshots/wor6le.png" alt="Screenshot of wor6le" />
+								<div class="card-body">
+									<h3>wor6le</h3>
+									<p class="card-description">
+										A word-guessing game inspired by Wordle, but with 6 letters and arrows to give
+										more clues for finding the right words.
+									</p>
+									<p class="card-actions">
+										<a class="button-primary" href="https://gridloc.dev/games/wor6le/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
+										<a class="button-secondary" href="https://github.com/gridlocdev/wor6le" target="_blank" rel="noopener noreferrer">Source</a>
+										<span class="card-tech">Flutter</span>
+									</p>
 								</div>
-								<p class="card-description">
-									A calendar you can run almost entirely from the keyboard, keeping each calendar as a plain
-									.ics file. Runs in the browser, on a NAS or as a desktop app on Linux, macOS and Windows.
-								</p>
-								<p class="card-actions">
-									<a class="button-primary" href="https://gridloc.dev/apps/daybird/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
-									<a class="button-secondary" href="https://github.com/gridlocdev/daybird" target="_blank" rel="noopener noreferrer">Source</a>
-									<span class="card-tech">Preact</span>
-								</p>
-							</div>
-						</article>
+							</article>
 
-						<article class="card type-game" id="scrapline">
-							<img src="screenshots/scrapline.jpg" alt="Screenshot of Scrapline" />
-							<div class="card-body">
-								<div class="card-heading">
-									<h2>Scrapline</h2>
-									<span class="card-type">Game</span>
+							<article class="card" id="cube-slide">
+								<img src="screenshots/cube-slide.png" alt="Screenshot of Cube Slide" />
+								<div class="card-body">
+									<h3>Cube Slide</h3>
+									<p class="card-description">
+										A jump-less 3D platformer where a cube slides around obstacles to make its way
+										to the goal.
+									</p>
+									<p class="card-actions">
+										<a class="button-primary" href="https://gridloc.dev/games/cube-slide" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
+										<a class="button-secondary" href="https://github.com/gridlocdev/cube-slide" target="_blank" rel="noopener noreferrer">Source</a>
+										<span class="card-tech">Unity</span>
+									</p>
 								</div>
-								<p class="card-description">
-									A 3D lane shooter where your squad of scrap robots drives down a highway against a zombie
-									horde. Steer through gates to grow the squad, smash crates, and beat a boss at the end of
-									each of ten levels.
-								</p>
-								<p class="card-actions">
-									<a class="button-primary" href="https://gridloc.dev/games/scrapline/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
-									<a class="button-secondary" href="https://github.com/gridlocdev/scrapline" target="_blank" rel="noopener noreferrer">Source</a>
-									<span class="card-tech">LittleJS</span>
-								</p>
-							</div>
-						</article>
+							</article>
+						</div>
+					</section>
 
-						<article class="card type-game" id="babonk">
-							<img src="screenshots/babonk.jpg" alt="Screenshot of Babonk" />
-							<div class="card-body">
-								<div class="card-heading">
-									<h2>Babonk</h2>
-									<span class="card-type">Game</span>
+					<section class="projects" id="apps">
+						<h2>Apps <span class="count">17</span></h2>
+						<div class="project-grid">
+
+							<article class="card" id="chordinal">
+								<img src="screenshots/chordinal.jpg" alt="Screenshot of Chordinal" />
+								<div class="card-body">
+									<h3>Chordinal</h3>
+									<p class="card-description">
+										A general-purpose DAW for writing songs by hand: a step grid, a piano roll, linked patterns and a
+										mixer, with free instruments and a Humanize effect on every track. Runs in the browser, with
+										desktop builds for macOS, Windows and Linux.
+									</p>
+									<p class="card-actions">
+										<a class="button-primary" href="https://gridloc.dev/apps/chordinal/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h12v12h-2.5V9.3L6.8 19 5 17.2 14.7 7.5H7z" /></svg>Open</a>
+										<a class="button-secondary" href="https://github.com/gridlocdev/chordinal" target="_blank" rel="noopener noreferrer">Source</a>
+										<span class="card-tech">Preact</span>
+									</p>
 								</div>
-								<p class="card-description">
-									A pixel platformer down three wells in three colours. Bonk in midair to home in on a foe,
-									bounce off foes, walls and crates to stay up, and chain kills for stars and points.
-								</p>
-								<p class="card-actions">
-									<a class="button-primary" href="https://gridloc.dev/games/babonk/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
-									<a class="button-secondary" href="https://github.com/gridlocdev/babonk" target="_blank" rel="noopener noreferrer">Source</a>
-									<span class="card-tech">Canvas 2D</span>
-								</p>
-							</div>
-						</article>
+							</article>
 
-						<article class="card type-game" id="comet">
-							<img src="screenshots/comet.jpg" alt="Screenshot of Comet" />
-							<div class="card-body">
-								<div class="card-heading">
-									<h2>Comet</h2>
-									<span class="card-type">Game</span>
+							<article class="card" id="playlark">
+								<img src="screenshots/playlark.jpg" alt="Screenshot of Playlark" />
+								<div class="card-body">
+									<h3>Playlark</h3>
+									<p class="card-description">
+										Plays a folder of your own music files (MP3, FLAC, M4A, Ogg and WAV) from their own tags,
+										without importing anything. Songs join without a gap, the queue is always in view,
+										playlists are plain .m3u8 files, and every command has a shortcut. Runs in the browser, as
+										a desktop app and from a small server on a NAS.
+									</p>
+									<p class="card-actions">
+										<a class="button-primary" href="https://gridloc.dev/apps/playlark/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h12v12h-2.5V9.3L6.8 19 5 17.2 14.7 7.5H7z" /></svg>Open</a>
+										<a class="button-secondary" href="https://github.com/gridlocdev/playlark" target="_blank" rel="noopener noreferrer">Source</a>
+										<span class="card-tech">Preact</span>
+									</p>
 								</div>
-								<p class="card-description">
-									A one-button swing game. Hold to latch onto an anchor and swing round it, let go to fly
-									off, and chain good swings for a bigger multiplier while the deadly edge closes in.
-								</p>
-								<p class="card-actions">
-									<a class="button-primary" href="https://gridloc.dev/games/comet/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
-									<a class="button-secondary" href="https://github.com/gridlocdev/comet" target="_blank" rel="noopener noreferrer">Source</a>
-									<span class="card-tech">Canvas 2D</span>
-								</p>
-							</div>
-						</article>
+							</article>
 
-						<article class="card type-app" id="puffinote">
-							<img src="screenshots/puffinote.jpg" alt="Screenshot of Puffinote" />
-							<div class="card-body">
-								<div class="card-heading">
-									<h2>Puffinote</h2>
-									<span class="card-type">App</span>
+							<article class="card" id="voxlet">
+								<img src="screenshots/voxlet.jpg" alt="Screenshot of Voxlet" />
+								<div class="card-body">
+									<h3>Voxlet</h3>
+									<p class="card-description">
+										Records voice memos and keeps each one as an ordinary audio file in a folder you choose.
+										Play, trim, sort into folders and search them from the keyboard, and transcribe them with
+										whisper.cpp in the desktop app. Runs in the browser, as a desktop app on Linux, macOS and
+										Windows, and from a NAS.
+									</p>
+									<p class="card-actions">
+										<a class="button-primary" href="https://gridloc.dev/apps/voxlet/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h12v12h-2.5V9.3L6.8 19 5 17.2 14.7 7.5H7z" /></svg>Open</a>
+										<a class="button-secondary" href="https://github.com/gridlocdev/voxlet" target="_blank" rel="noopener noreferrer">Source</a>
+										<span class="card-tech">Preact</span>
+									</p>
 								</div>
-								<p class="card-description">
-									A notebook app that is just a folder of Markdown files, with an editor that hides the
-									Markdown until your caret reaches it. Runs in the browser, on a NAS or as a desktop app.
-								</p>
-								<p class="card-actions">
-									<a class="button-primary" href="https://gridloc.dev/apps/puffinote/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
-									<a class="button-secondary" href="https://github.com/gridlocdev/puffinote" target="_blank" rel="noopener noreferrer">Source</a>
-									<span class="card-tech">Preact</span>
-								</p>
-							</div>
-						</article>
+							</article>
 
-						<article class="card type-app" id="cellestra">
-							<img src="screenshots/cellestra.jpg" alt="Screenshot of Cellestra" />
-							<div class="card-body">
-								<div class="card-heading">
-									<h2>Cellestra</h2>
-									<span class="card-type">App</span>
+							<article class="card" id="alarmony">
+								<img src="screenshots/alarmony.jpg" alt="Screenshot of Alarmony" />
+								<div class="card-body">
+									<h3>Alarmony</h3>
+									<p class="card-description">
+										Timers, a stopwatch, alarms and a world clock in one plain clock.json file. Runs in the
+										browser, as a desktop app on Linux, macOS and Windows that keeps ringing from the menu
+										bar, and on the command line.
+									</p>
+									<p class="card-actions">
+										<a class="button-primary" href="https://gridloc.dev/apps/alarmony/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h12v12h-2.5V9.3L6.8 19 5 17.2 14.7 7.5H7z" /></svg>Open</a>
+										<a class="button-secondary" href="https://github.com/gridlocdev/alarmony" target="_blank" rel="noopener noreferrer">Source</a>
+										<span class="card-tech">Preact</span>
+									</p>
 								</div>
-								<p class="card-description">
-									A spreadsheet editor for LibreOffice's .ods files, with Calc-style formulas and a command
-									menu for every action. Runs in the browser, on a NAS or as a desktop app.
-								</p>
-								<p class="card-actions">
-									<a class="button-primary" href="https://gridloc.dev/apps/cellestra/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
-									<a class="button-secondary" href="https://github.com/gridlocdev/cellestra" target="_blank" rel="noopener noreferrer">Source</a>
-									<span class="card-tech">Preact</span>
-								</p>
-							</div>
-						</article>
+							</article>
 
-
-						<article class="card type-app" id="3d-concepts-explorer">
-							<img src="screenshots/3d-concepts-explorer.jpg" alt="Screenshot of 3D Concepts Explorer" />
-							<div class="card-body">
-								<div class="card-heading">
-									<h2>3D Concepts Explorer</h2>
-									<span class="card-type">App</span>
+							<article class="card" id="iouinator">
+								<img src="screenshots/iouinator.jpg" alt="Screenshot of IOUinator" />
+								<div class="card-body">
+									<h3>IOUinator</h3>
+									<p class="card-description">
+										Keeps track of who owes whom in a group: list the people, record each debt with an amount
+										and what it was for, and a diagram shows the totals between everyone. A flattened view
+										cancels debts that go round in a loop. Runs in the browser and as a desktop app on Linux,
+										macOS and Windows.
+									</p>
+									<p class="card-actions">
+										<a class="button-primary" href="https://gridloc.dev/apps/iouinator/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h12v12h-2.5V9.3L6.8 19 5 17.2 14.7 7.5H7z" /></svg>Open</a>
+										<a class="button-secondary" href="https://github.com/gridlocdev/iouinator" target="_blank" rel="noopener noreferrer">Source</a>
+										<span class="card-tech">Preact</span>
+									</p>
 								</div>
-								<p class="card-description">
-									A visual guide to the core ideas of 3D modeling, from meshes to lighting, with small live
-									3D models you can turn.
-								</p>
-								<p class="card-actions">
-									<a class="button-primary" href="https://gridloc.dev/apps/3d-concepts-explorer/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
-									<a class="button-secondary" href="https://github.com/gridlocdev/3d-concepts-explorer" target="_blank" rel="noopener noreferrer">Source</a>
-									<span class="card-tech">three.js</span>
-								</p>
-							</div>
-						</article>
+							</article>
 
-						<article class="card type-app" id="macos-file-manager">
-							<img src="screenshots/macos-file-manager.jpg" alt="Screenshot of File Manager" />
-							<div class="card-body">
-								<div class="card-heading">
-									<h2>File Manager</h2>
-									<span class="card-type">App</span>
+							<article class="card" id="abacite">
+								<img src="screenshots/abacite.jpg" alt="Screenshot of Abacite" />
+								<div class="card-body">
+									<h3>Abacite</h3>
+									<p class="card-description">
+										A calculator that gets decimals right: type the whole calculation, see the result as you
+										type, and keep every calculation in a session saved as a plain text file. Runs in the
+										browser, as a desktop app on Linux, macOS and Windows, and on the command line.
+									</p>
+									<p class="card-actions">
+										<a class="button-primary" href="https://gridloc.dev/apps/abacite/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h12v12h-2.5V9.3L6.8 19 5 17.2 14.7 7.5H7z" /></svg>Open</a>
+										<a class="button-secondary" href="https://github.com/gridlocdev/abacite" target="_blank" rel="noopener noreferrer">Source</a>
+										<span class="card-tech">Preact</span>
+									</p>
 								</div>
-								<p class="card-description">
-									A macOS file manager with the keys and habits of Windows Explorer and Linux file managers.
-								</p>
-								<p class="card-actions">
-									<a class="button-primary" href="https://github.com/gridlocdev/macos-file-manager/releases/latest" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4 3.3 3.3zM4 19h16v2H4z" /></svg>Downloads</a>
-									<a class="button-secondary" href="https://github.com/gridlocdev/macos-file-manager" target="_blank" rel="noopener noreferrer">Source</a>
-									<span class="card-tech">SwiftUI</span>
-								</p>
-							</div>
-						</article>
+							</article>
 
-						<article class="card type-app" id="warmshift">
-							<img src="screenshots/warmshift.jpg" alt="Screenshot of WarmShift" />
-							<div class="card-body">
-								<div class="card-heading">
-									<h2>WarmShift</h2>
-									<span class="card-type">App</span>
+							<article class="card" id="volumix">
+								<img src="screenshots/volumix.jpg" alt="Screenshot of Volumix" />
+								<div class="card-body">
+									<h3>Volumix</h3>
+									<p class="card-description">
+										A macOS menu bar volume mixer that gives every app its own slider and mute button, so you
+										can turn a video call down without touching your music.
+									</p>
+									<p class="card-actions">
+										<a class="button-primary" href="https://github.com/gridlocdev/volumix/releases/latest" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4 3.3 3.3zM4 19h16v2H4z" /></svg>Downloads</a>
+										<a class="button-secondary" href="https://github.com/gridlocdev/volumix" target="_blank" rel="noopener noreferrer">Source</a>
+										<span class="card-tech">SwiftUI</span>
+									</p>
 								</div>
-								<p class="card-description">
-									A macOS menu bar app for customizing Night Shift color temperature.
-								</p>
-								<p class="card-actions">
-									<a class="button-primary" href="https://github.com/gridlocdev/warmshift/blob/main/docs/getting-started.md" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4 3.3 3.3zM4 19h16v2H4z" /></svg>Downloads</a>
-									<a class="button-secondary" href="https://github.com/gridlocdev/warmshift" target="_blank" rel="noopener noreferrer">Source</a>
-									<span class="card-tech">SwiftUI</span>
-								</p>
-							</div>
-						</article>
+							</article>
 
-						<article class="card type-app" id="exif-viewer">
-							<img src="screenshots/exif-viewer.jpg" alt="Screenshot of EXIF Viewer" />
-							<div class="card-body">
-								<div class="card-heading">
-									<h2>EXIF Viewer</h2>
-									<span class="card-type">App</span>
+							<article class="card" id="taskite">
+								<img src="screenshots/taskite.jpg" alt="Screenshot of Taskite" />
+								<div class="card-body">
+									<h3>Taskite</h3>
+									<p class="card-description">
+										A to-do list for one person, where one typed line sets a task's date, priority, project
+										and labels. Runs in the browser, on a NAS or as a desktop app.
+									</p>
+									<p class="card-actions">
+										<a class="button-primary" href="https://gridloc.dev/apps/taskite/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h12v12h-2.5V9.3L6.8 19 5 17.2 14.7 7.5H7z" /></svg>Open</a>
+										<a class="button-secondary" href="https://github.com/gridlocdev/taskite" target="_blank" rel="noopener noreferrer">Source</a>
+										<span class="card-tech">Preact</span>
+									</p>
 								</div>
-								<p class="card-description">
-									A desktop app for viewing the data your camera stores about your photos and videos.
-								</p>
-								<p class="card-actions">
-									<a class="button-primary" href="https://github.com/gridlocdev/exif-viewer-app/releases/latest" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4 3.3 3.3zM4 19h16v2H4z" /></svg>Downloads</a>
-									<a class="button-secondary" href="https://github.com/gridlocdev/exif-viewer-app" target="_blank" rel="noopener noreferrer">Source</a>
-									<span class="card-tech">Avalonia</span>
-								</p>
-							</div>
-						</article>
+							</article>
 
-						<article class="card type-game" id="capybara-afternoon">
-							<img src="screenshots/capybara-afternoon.jpg" alt="Screenshot of Capybara Afternoon" />
-							<div class="card-body">
-								<div class="card-heading">
-									<h2>Capybara Afternoon</h2>
-									<span class="card-type">Game</span>
+							<article class="card" id="plaintain">
+								<img src="screenshots/plaintain.jpg" alt="Screenshot of Plaintain" />
+								<div class="card-body">
+									<h3>Plaintain</h3>
+									<p class="card-description">
+										A plain text editor for logs, config files and other files that are just text. It saves
+										each file back with the same encoding and line endings it had, opens 50 MB logs without
+										stalling, and runs on Linux, macOS and Windows.
+									</p>
+									<p class="card-actions">
+										<a class="button-primary" href="https://github.com/gridlocdev/plaintain/releases/latest" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4 3.3 3.3zM4 19h16v2H4z" /></svg>Downloads</a>
+										<a class="button-secondary" href="https://github.com/gridlocdev/plaintain" target="_blank" rel="noopener noreferrer">Source</a>
+										<span class="card-tech">Avalonia</span>
+									</p>
 								</div>
-								<p class="card-description">
-									A short cozy game where you are a capybara with one afternoon and a short to-do list. Eat
-									grass, go for a swim, wear a yuzu and nap next to a friend before sunset.
-								</p>
-								<p class="card-actions">
-									<a class="button-primary" href="https://gridloc.dev/games/capybara-afternoon/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
-									<a class="button-secondary" href="https://github.com/gridlocdev/capybara-afternoon-game" target="_blank" rel="noopener noreferrer">Source</a>
-									<span class="card-tech">LittleJS</span>
-								</p>
-							</div>
-						</article>
+							</article>
 
-						<article class="card type-game" id="little-lantern">
-							<img src="screenshots/little-lantern.jpg" alt="Screenshot of Little Lantern" />
-							<div class="card-body">
-								<div class="card-heading">
-									<h2>Little Lantern</h2>
-									<span class="card-type">Game</span>
+							<article class="card" id="daybird">
+								<img src="screenshots/daybird.jpg" alt="Screenshot of Daybird" />
+								<div class="card-body">
+									<h3>Daybird</h3>
+									<p class="card-description">
+										A calendar you can run almost entirely from the keyboard, keeping each calendar as a plain
+										.ics file. Runs in the browser, on a NAS or as a desktop app on Linux, macOS and Windows.
+									</p>
+									<p class="card-actions">
+										<a class="button-primary" href="https://gridloc.dev/apps/daybird/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h12v12h-2.5V9.3L6.8 19 5 17.2 14.7 7.5H7z" /></svg>Open</a>
+										<a class="button-secondary" href="https://github.com/gridlocdev/daybird" target="_blank" rel="noopener noreferrer">Source</a>
+										<span class="card-tech">Preact</span>
+									</p>
 								</div>
-								<p class="card-description">
-									A cozy night game where you are a small moth with a lantern on an island that floats
-									through the sky. Fish for things that swim between the stars, race a snail, and cross a
-									bridge of light to meet a heron who has been waiting a long time for one fish.
-								</p>
-								<p class="card-actions">
-									<a class="button-primary" href="https://gridloc.dev/games/little-lantern/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
-									<a class="button-secondary" href="https://github.com/gridlocdev/little-lantern-game" target="_blank" rel="noopener noreferrer">Source</a>
-									<span class="card-tech">LittleJS</span>
-								</p>
-							</div>
-						</article>
+							</article>
 
-						<article class="card type-game" id="gills-and-gams">
-							<img src="screenshots/gills-and-gams.jpg" alt="Screenshot of Gills &amp; Gams" />
-							<div class="card-body">
-								<div class="card-heading">
-									<h2>Gills &amp; Gams</h2>
-									<span class="card-type">Game</span>
+							<article class="card" id="puffinote">
+								<img src="screenshots/puffinote.jpg" alt="Screenshot of Puffinote" />
+								<div class="card-body">
+									<h3>Puffinote</h3>
+									<p class="card-description">
+										A notebook app that is just a folder of Markdown files, with an editor that hides the
+										Markdown until your caret reaches it. Runs in the browser, on a NAS or as a desktop app.
+									</p>
+									<p class="card-actions">
+										<a class="button-primary" href="https://gridloc.dev/apps/puffinote/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h12v12h-2.5V9.3L6.8 19 5 17.2 14.7 7.5H7z" /></svg>Open</a>
+										<a class="button-secondary" href="https://github.com/gridlocdev/puffinote" target="_blank" rel="noopener noreferrer">Source</a>
+										<span class="card-tech">Preact</span>
+									</p>
 								</div>
-								<p class="card-description">
-									A 3D 1v1 soccer game where two fish on hairy human legs try to kick a ball into a net.
-									Both fish mutate after every goal, so no two matches play the same way.
-								</p>
-								<p class="card-actions">
-									<a class="button-primary" href="https://github.com/gridlocdev/gills-and-gams-game/releases/latest" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4 3.3 3.3zM4 19h16v2H4z" /></svg>Downloads</a>
-									<a class="button-secondary" href="https://github.com/gridlocdev/gills-and-gams-game" target="_blank" rel="noopener noreferrer">Source</a>
-									<span class="card-tech">raylib</span>
-								</p>
-							</div>
-						</article>
+							</article>
 
-						<article class="card type-game" id="dragon-idle">
-							<img src="screenshots/dragon-idle.jpg" alt="Screenshot of Dragon Idle" />
-							<div class="card-body">
-								<div class="card-heading">
-									<h2>Dragon Idle</h2>
-									<span class="card-type">Game</span>
+							<article class="card" id="cellestra">
+								<img src="screenshots/cellestra.jpg" alt="Screenshot of Cellestra" />
+								<div class="card-body">
+									<h3>Cellestra</h3>
+									<p class="card-description">
+										A spreadsheet editor for LibreOffice's .ods files, with Calc-style formulas and a command
+										menu for every action. Runs in the browser, on a NAS or as a desktop app.
+									</p>
+									<p class="card-actions">
+										<a class="button-primary" href="https://gridloc.dev/apps/cellestra/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h12v12h-2.5V9.3L6.8 19 5 17.2 14.7 7.5H7z" /></svg>Open</a>
+										<a class="button-secondary" href="https://github.com/gridlocdev/cellestra" target="_blank" rel="noopener noreferrer">Source</a>
+										<span class="card-tech">Preact</span>
+									</p>
 								</div>
-								<p class="card-description">
-									A 3D fantasy idle clicker where you tame dragons, hire a party of heroes and fight
-									through an endless series of stages.
-								</p>
-								<p class="card-actions">
-									<a class="button-primary" href="https://github.com/gridlocdev/dragon-idle-game/releases/latest" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4 3.3 3.3zM4 19h16v2H4z" /></svg>Downloads</a>
-									<a class="button-secondary" href="https://github.com/gridlocdev/dragon-idle-game" target="_blank" rel="noopener noreferrer">Source</a>
-									<span class="card-tech">raylib</span>
-								</p>
-							</div>
-						</article>
+							</article>
 
-						<article class="card type-game" id="slap-master">
-							<img src="screenshots/slap-master.png" alt="Screenshot of Slap Master" />
-							<div class="card-body">
-								<div class="card-heading">
-									<h2>Slap Master</h2>
-									<span class="card-type">Game</span>
+							<article class="card" id="3d-concepts-explorer">
+								<img src="screenshots/3d-concepts-explorer.jpg" alt="Screenshot of 3D Concepts Explorer" />
+								<div class="card-body">
+									<h3>3D Concepts Explorer</h3>
+									<p class="card-description">
+										A visual guide to the core ideas of 3D modeling, from meshes to lighting, with small live
+										3D models you can turn.
+									</p>
+									<p class="card-actions">
+										<a class="button-primary" href="https://gridloc.dev/apps/3d-concepts-explorer/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h12v12h-2.5V9.3L6.8 19 5 17.2 14.7 7.5H7z" /></svg>Open</a>
+										<a class="button-secondary" href="https://github.com/gridlocdev/3d-concepts-explorer" target="_blank" rel="noopener noreferrer">Source</a>
+										<span class="card-tech">three.js</span>
+									</p>
 								</div>
-								<p class="card-description">
-									A local multiplayer fighting game where you play as floating heads with big
-									ol' hands. Inspired by Wii Sports Boxing and Circle of Sumo.
-								</p>
-								<p class="card-actions">
-									<a class="button-primary" href="https://gridloc.dev/games/slap-master" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
-									<a class="button-secondary" href="https://github.com/gridlocdev/slap-master-game" target="_blank" rel="noopener noreferrer">Source</a>
-									<span class="card-tech">Babylon.js</span>
-								</p>
-							</div>
-						</article>
+							</article>
 
-						<article class="card type-game" id="3d-snake">
-							<img src="screenshots/3d-snake.png" alt="Screenshot of 3D Snake" />
-							<div class="card-body">
-								<div class="card-heading">
-									<h2>3D Snake</h2>
-									<span class="card-type">Game</span>
+							<article class="card" id="macos-file-manager">
+								<img src="screenshots/macos-file-manager.jpg" alt="Screenshot of File Manager" />
+								<div class="card-body">
+									<h3>File Manager</h3>
+									<p class="card-description">
+										A macOS file manager with the keys and habits of Windows Explorer and Linux file managers.
+									</p>
+									<p class="card-actions">
+										<a class="button-primary" href="https://github.com/gridlocdev/macos-file-manager/releases/latest" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4 3.3 3.3zM4 19h16v2H4z" /></svg>Downloads</a>
+										<a class="button-secondary" href="https://github.com/gridlocdev/macos-file-manager" target="_blank" rel="noopener noreferrer">Source</a>
+										<span class="card-tech">SwiftUI</span>
+									</p>
 								</div>
-								<p class="card-description">
-									The classic game of Snake reimagined in 3D. Try not to get motion sick!
-								</p>
-								<p class="card-actions">
-									<a class="button-primary" href="https://gridloc.dev/games/3d-snake" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
-									<a class="button-secondary" href="https://github.com/gridlocdev/3d-snake-game" target="_blank" rel="noopener noreferrer">Source</a>
-									<span class="card-tech">Babylon.js</span>
-								</p>
-							</div>
-						</article>
+							</article>
 
-						<article class="card type-game" id="wor6le">
-							<img src="screenshots/wor6le.png" alt="Screenshot of wor6le" />
-							<div class="card-body">
-								<div class="card-heading">
-									<h2>wor6le</h2>
-									<span class="card-type">Game</span>
+							<article class="card" id="warmshift">
+								<img src="screenshots/warmshift.jpg" alt="Screenshot of WarmShift" />
+								<div class="card-body">
+									<h3>WarmShift</h3>
+									<p class="card-description">
+										A macOS menu bar app for customizing Night Shift color temperature.
+									</p>
+									<p class="card-actions">
+										<a class="button-primary" href="https://github.com/gridlocdev/warmshift/blob/main/docs/getting-started.md" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4 3.3 3.3zM4 19h16v2H4z" /></svg>Downloads</a>
+										<a class="button-secondary" href="https://github.com/gridlocdev/warmshift" target="_blank" rel="noopener noreferrer">Source</a>
+										<span class="card-tech">SwiftUI</span>
+									</p>
 								</div>
-								<p class="card-description">
-									A word-guessing game inspired by Wordle, but with 6 letters and arrows to give
-									more clues for finding the right words.
-								</p>
-								<p class="card-actions">
-									<a class="button-primary" href="https://gridloc.dev/games/wor6le/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
-									<a class="button-secondary" href="https://github.com/gridlocdev/wor6le" target="_blank" rel="noopener noreferrer">Source</a>
-									<span class="card-tech">Flutter</span>
-								</p>
-							</div>
-						</article>
+							</article>
 
-						<article class="card type-game" id="cube-slide">
-							<img src="screenshots/cube-slide.png" alt="Screenshot of Cube Slide" />
-							<div class="card-body">
-								<div class="card-heading">
-									<h2>Cube Slide</h2>
-									<span class="card-type">Game</span>
+							<article class="card" id="exif-viewer">
+								<img src="screenshots/exif-viewer.jpg" alt="Screenshot of EXIF Viewer" />
+								<div class="card-body">
+									<h3>EXIF Viewer</h3>
+									<p class="card-description">
+										A desktop app for viewing the data your camera stores about your photos and videos.
+									</p>
+									<p class="card-actions">
+										<a class="button-primary" href="https://github.com/gridlocdev/exif-viewer-app/releases/latest" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.6l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4 3.3 3.3zM4 19h16v2H4z" /></svg>Downloads</a>
+										<a class="button-secondary" href="https://github.com/gridlocdev/exif-viewer-app" target="_blank" rel="noopener noreferrer">Source</a>
+										<span class="card-tech">Avalonia</span>
+									</p>
 								</div>
-								<p class="card-description">
-									A jump-less 3D platformer where a cube slides around obstacles to make its way
-									to the goal.
-								</p>
-								<p class="card-actions">
-									<a class="button-primary" href="https://gridloc.dev/games/cube-slide" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
-									<a class="button-secondary" href="https://github.com/gridlocdev/cube-slide" target="_blank" rel="noopener noreferrer">Source</a>
-									<span class="card-tech">Unity</span>
-								</p>
-							</div>
-						</article>
+							</article>
 
-						<article class="card type-app" id="drum-machine">
-							<img src="screenshots/drum-machine.png" alt="Screenshot of Drum Machine" />
-							<div class="card-body">
-								<div class="card-heading">
-									<h2>Drum Machine</h2>
-									<span class="card-type">App</span>
+							<article class="card" id="drum-machine">
+								<img src="screenshots/drum-machine.png" alt="Screenshot of Drum Machine" />
+								<div class="card-body">
+									<h3>Drum Machine</h3>
+									<p class="card-description">A drum machine that you can play with the keyboard.</p>
+									<p class="card-actions">
+										<a class="button-primary" href="https://gridloc.dev/apps/drum-machine" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h12v12h-2.5V9.3L6.8 19 5 17.2 14.7 7.5H7z" /></svg>Open</a>
+										<a class="button-secondary" href="https://github.com/gridlocdev/drum-machine" target="_blank" rel="noopener noreferrer">Source</a>
+										<span class="card-tech">Web Components</span>
+									</p>
 								</div>
-								<p class="card-description">A drum machine that you can play with the keyboard.</p>
-								<p class="card-actions">
-									<a class="button-primary" href="https://gridloc.dev/apps/drum-machine" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>Play</a>
-									<a class="button-secondary" href="https://github.com/gridlocdev/drum-machine" target="_blank" rel="noopener noreferrer">Source</a>
-									<span class="card-tech">Web Components</span>
-								</p>
-							</div>
-						</article>
-					</div>
-				</section>
-			</main>
+							</article>
+						</div>
+					</section>
+				</main>
+			</div>
 		</div>
 	</body>
 </html>
